@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز نبض للعلاج الطبيعي والتأهيل | علاج آلام الظهر والانزلاق الغضروفي وإصابات الملاعب في تبوك — تبوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #090f12;
+      --card: #111c21;
+      --primary: #14b8a6;
+      --accent: #60a5fa;
+      --text: #f0fdfa;
+      --border: rgba(20,184,166,0.25);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(10, 10, 14, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .active-cat {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--bg) !important;
+      border-color: transparent !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    .float-anim {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .live-pill {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 4s infinite linear;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient 60fps Interactive Canvas -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-65"></canvas>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+          م
+        </div>
+        <div>
+          <div class="font-black text-base sm:text-lg leading-tight">مركز نبض للعلاج الطبيعي والتأهيل</div>
+          <div class="text-[11px] opacity-70 tracking-wider">NABD PHYSIOTHERAPY & REHAB • تبوك</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold">
+        <a href="#services" class="hover:opacity-100 opacity-80 transition">الخدمات والمنتجات</a>
+        <a href="#estimator" class="hover:opacity-100 opacity-80 transition">حاسبة السعر الفورية</a>
+        <a href="#packages" class="hover:opacity-100 opacity-80 transition">الباقات الحصرية</a>
+        <a href="#reviews" class="hover:opacity-100 opacity-80 transition">آراء العملاء</a>
+        <a href="#location" class="hover:opacity-100 opacity-80 transition">الموقع والتواصل</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleCart()" class="relative px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer hover:opacity-95" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+          <span>سلة الطلب</span>
+          <span id="cartCount" class="w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#60a5fa;color:#090f12;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative z-10 pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold live-pill" style="border:1px solid rgba(20,184,166,0.25);color:#60a5fa;">
+          <span>★ 4.9 تقييم قوقل ماب (275+ تقييم)</span>
+          <span>•</span>
+          <span>علاج طبيعي وتأهيل</span>
+          <span>•</span>
+          <span>تبوك</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.18]">
+          استعد <span class='gradient-text'>حركتك بدون ألم</span> ببرامج علاج طبيعي متخصصة
+        </h1>
+
+        <p class="text-base sm:text-lg opacity-80 leading-relaxed max-w-2xl">
+          تأهيل ما بعد العمليات الجراحية، علاج آلام الرقبة والانزلاق الغضروفي، تأهيل إصابات الملاعب، وجلسات العلاج الطبيعي المنزلي في تبوك.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#services" class="px-8 py-4 rounded-2xl font-black text-base transition-transform hover:scale-105 shadow-xl" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+            احجز جلسة تقييم وعلاج طبيعي
+          </a>
+          <a href="#estimator" class="px-7 py-4 rounded-2xl font-bold text-base transition hover:opacity-90" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            احسب تكلفة طلبك فوراً
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4">
+          <div class="p-4 sm:p-5 rounded-2xl text-center backdrop-blur-md" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            <div class="text-xl sm:text-2xl md:text-3xl font-black mb-1" style="color:#60a5fa;">94%</div>
+            <div class="text-xs opacity-75">نسبة تحسن الحالات</div>
+        </div><div class="p-4 sm:p-5 rounded-2xl text-center backdrop-blur-md" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            <div class="text-xl sm:text-2xl md:text-3xl font-black mb-1" style="color:#60a5fa;">قسمين</div>
+            <div class="text-xs opacity-75">مستقلين للرجال والنساء</div>
+        </div><div class="p-4 sm:p-5 rounded-2xl text-center backdrop-blur-md" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            <div class="text-xl sm:text-2xl md:text-3xl font-black mb-1" style="color:#60a5fa;">منزلي</div>
+            <div class="text-xs opacity-75">تتوفر زيارات منزلية بتبوك</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] overflow-hidden p-3 float-anim" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);box-shadow:0 30px 70px rgba(0,0,0,0.45);">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="مركز نبض للعلاج الطبيعي والتأهيل" class="w-full h-[410px] object-cover rounded-[1.5rem]" loading="eager" />
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs opacity-65">الفرع الرئيسي — تبوك</div>
+              <div class="font-extrabold text-sm mt-0.5">العليا — شارع الأمير سلطان</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0" style="background:rgba(34,197,94,0.16);color:#4ade80;">
+              مفتوح • 9:00 ص – 10:00 م
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Proposition Strip -->
+  <section class="relative z-10 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto rounded-3xl p-7 md:p-9 flex flex-col md:flex-row items-center justify-between gap-6" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+      <div class="max-w-3xl">
+        <div class="text-xs font-extrabold uppercase tracking-wider mb-1.5" style="color:#60a5fa;">جودة معتمدة في مدينة تبوك</div>
+        <p class="text-base md:text-lg leading-relaxed opacity-90">يضم مركز نبض في تبوك أقساماً مستقلة للرجال والنساء مجهزة بأحدث أجهزة الموجات التصادمية والليزر العلاجي والتمارين التأهيلية.</p>
+      </div>
+      <a href="https://wa.me/966547105580" target="_blank" rel="noopener" class="shrink-0 px-6 py-3.5 rounded-2xl font-extrabold text-sm transition hover:opacity-90" style="border:1px solid #60a5fa;color:#60a5fa;">
+        واتساب مباشر: <span dir="ltr">054 710 5580</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Catalog / Services -->
+  <section id="services" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#60a5fa;">قائمة الخدمات والمنتجات</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1">اختر ما يناسبك وأضفه لسلة الطلب</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="catBar">
+          <button onclick="filterItems('all', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 active-cat" style="border:1px solid rgba(20,184,166,0.25);">جميع البرامج</button><button onclick="filterItems('spine', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(20,184,166,0.25);">العمود الفقري والرقبة</button><button onclick="filterItems('sports', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(20,184,166,0.25);">إصابات الملاعب</button><button onclick="filterItems('home', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(20,184,166,0.25);">علاج منزلي</button>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Smart Price Estimator (Conversion Booster) -->
+  <section id="estimator" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto rounded-[2rem] p-7 sm:p-10" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);box-shadow:0 25px 60px rgba(0,0,0,0.35);">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8" style="border-bottom:1px solid rgba(20,184,166,0.25);">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#60a5fa;">أداة التسعير الذكية</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-1" id="calcTitle">احسب تكلفة طلبك أو حجزك في ثوانٍ</h2>
+        </div>
+        <div class="px-4 py-2 rounded-2xl text-xs font-bold" style="background:rgba(255,255,255,0.04);border:1px solid rgba(20,184,166,0.25);">
+          عرض فوري بدون التزام
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-end">
+        <div>
+          <label class="block text-xs font-bold opacity-80 mb-2" id="calcOptLabel">اختر الفئة / النوع</label>
+          <select id="calcType" onchange="recalcEstimate()" class="w-full px-4 py-3.5 rounded-2xl text-sm font-bold outline-none" style="background:#090f12;border:1px solid rgba(20,184,166,0.25);color:#f0fdfa;"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold opacity-80 mb-2" id="calcQtyLabel">الكمية / العدد: <span id="calcQtyVal" class="font-black" style="color:#60a5fa;">1</span></label>
+          <input id="calcQty" type="range" min="1" max="10" value="1" oninput="recalcEstimate()" class="w-full accent-amber-400 cursor-pointer h-2.5 rounded-lg" />
+          <div class="flex justify-between text-[11px] opacity-55 mt-1"><span>1</span><span>5</span><span>10</span></div>
+        </div>
+
+        <div class="p-5 rounded-2xl flex items-center justify-between" style="background:#090f12;border:1px solid rgba(20,184,166,0.25);">
+          <div>
+            <div class="text-xs opacity-70">التكلفة التقديرية</div>
+            <div class="text-2xl sm:text-3xl font-black mt-0.5" style="color:#14b8a6;"><span id="calcTotal">0</span> <span class="text-xs font-normal">ر.س</span></div>
+          </div>
+          <button onclick="addEstimateToCart()" class="px-5 py-3 rounded-xl font-black text-xs cursor-pointer transition hover:opacity-90" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+            اعتماد وإضافة
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold tracking-wider" style="color:#60a5fa;">باقات التوفير</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">باقات مصممة خصيصاً لعملائنا في تبوك</h2>
+        <p class="text-sm opacity-75 mt-2">احجز الباقة مباشرة عبر واتساب بدون أي رسوم إضافية</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card flex flex-col justify-between" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+            <div>
+              
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#60a5fa;">برنامج مكثف</div>
+              <h3 class="text-2xl font-black mb-3">باقة 6 جلسات علاج طبيعي</h3>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                  <span class="text-4xl font-black" style="color:#14b8a6;">1150</span>
+                  <span class="text-sm opacity-75">ر.س</span>
+              </div>
+              <ul class="space-y-3 mb-8 opacity-90"><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>6 جلسات علاج يدوي وأجهزة</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>خطة تمارين منزلية مصورة</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>متابعة أسبوعية مع الأخصائي</span></li></ul>
+            </div>
+            <button onclick="quickOrderPackage('باقة 6 جلسات علاج طبيعي', 1150)" class="w-full py-4 rounded-2xl font-black text-sm transition-all duration-300 hover:opacity-90 cursor-pointer shadow-lg" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+                اطلب الباقة الآن عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card flex flex-col justify-between" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+            <div>
+              <span class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full text-xs font-black shadow-lg" style="background:#60a5fa;color:#090f12;">وفر 540 ر.س</span>
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#60a5fa;">الأكثر اختياراً</div>
+              <h3 class="text-2xl font-black mb-3">باقة التأهيل الشامل (12 جلسة)</h3>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                  <span class="text-4xl font-black" style="color:#14b8a6;">2100</span>
+                  <span class="text-sm opacity-75">ر.س</span>
+              </div>
+              <ul class="space-y-3 mb-8 opacity-90"><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>12 جلسة علاجية متكاملة</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>جلسات موجات تصادمية مشمولة</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>تقييم حركي شامل قبل وبعد</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>مرونة في تعديل المواعيد</span></li></ul>
+            </div>
+            <button onclick="quickOrderPackage('باقة التأهيل الشامل (12 جلسة)', 2100)" class="w-full py-4 rounded-2xl font-black text-sm transition-all duration-300 hover:opacity-90 cursor-pointer shadow-lg" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+                اطلب الباقة الآن عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card flex flex-col justify-between" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+            <div>
+              
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#60a5fa;">رعاية كبار السن</div>
+              <h3 class="text-2xl font-black mb-3">باقة 8 زيارات منزلية بتبوك</h3>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                  <span class="text-4xl font-black" style="color:#14b8a6;">2250</span>
+                  <span class="text-sm opacity-75">ر.س</span>
+              </div>
+              <ul class="space-y-3 mb-8 opacity-90"><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>8 جلسات في منزل المريض</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>تأهيل المشي والتوازن</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#60a5fa;">✦</span> <span>تقرير طبي دوري للعائلة</span></li></ul>
+            </div>
+            <button onclick="quickOrderPackage('باقة 8 زيارات منزلية بتبوك', 2250)" class="w-full py-4 rounded-2xl font-black text-sm transition-all duration-300 hover:opacity-90 cursor-pointer shadow-lg" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+                اطلب الباقة الآن عبر واتساب
+            </button>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#60a5fa;">آراء عملاء تبوك</span>
+          <h2 class="text-3xl font-black mt-1">تقييم 4.9 ★ على خرائط قوقل</h2>
+        </div>
+        <div class="text-sm opacity-75">من آراء عملائنا</div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl reveal-card" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">عبدالرحمن</div>
+                <div class="text-sm tracking-widest" style="color:#60a5fa;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"كنت أعاني من ألم أسفل الظهر من شهور، بعد 6 جلسات في مركز نبض اختفى الألم تماماً."</p>
+            <div class="mt-4 pt-3 flex items-center justify-between text-xs opacity-50" style="border-top:1px solid rgba(20,184,166,0.25);">
+              <span>من آراء عملائنا</span>
+            </div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">أم خالد</div>
+                <div class="text-sm tracking-widest" style="color:#60a5fa;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"القسم النسائي قمة في الخصوصية والاهتمام، والأخصائيات محترفات جداً."</p>
+            <div class="mt-4 pt-3 flex items-center justify-between text-xs opacity-50" style="border-top:1px solid rgba(20,184,166,0.25);">
+              <span>من آراء عملائنا</span>
+            </div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">سعود</div>
+                <div class="text-sm tracking-widest" style="color:#60a5fa;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"طلبت زيارات منزلية للوالد وكان الأخصائي ملتزم جداً بالوقت."</p>
+            <div class="mt-4 pt-3 flex items-center justify-between text-xs opacity-50" style="border-top:1px solid rgba(20,184,166,0.25);">
+              <span>من آراء عملائنا</span>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="location" class="relative z-10 pt-16 pb-24 md:pb-12 px-4 sm:px-6 mt-10" style="background:#111c21;border-top:1px solid rgba(20,184,166,0.25);">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-12" style="border-bottom:1px solid rgba(20,184,166,0.25);">
+      <div>
+        <div class="font-black text-2xl mb-3">مركز نبض للعلاج الطبيعي والتأهيل</div>
+        <p class="text-sm opacity-75 leading-relaxed">علاج آلام الظهر والانزلاق الغضروفي وإصابات الملاعب في تبوك — نخدم جميع أحياء تبوك (العليا، المروج، السليمانية، المصيف، الورود، الفيصلية، القادسية، السلام).</p>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#60a5fa;">الموقع وساعات العمل</div>
+        <ul class="space-y-2 text-sm opacity-85">
+          <li>📍 تبوك — حي العليا، شارع الأمير سلطان</li>
+          <li>🕒 ساعات العمل: 9:00 ص – 10:00 م</li>
+          <li>📞 هاتف / واتساب: <span dir="ltr">054 710 5580</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#60a5fa;">تواصل مباشر</div>
+        <p class="text-sm opacity-75 mb-4">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات والحجوزات فوراً.</p>
+        <a href="https://wa.me/966547105580" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-2xl font-extrabold text-sm" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+          مراسلة واتساب الآن
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs opacity-60 gap-2">
+      <div>© 2026 مركز نبض للعلاج الطبيعي والتأهيل — تبوك. جميع الحقوق محفوظة.</div>
+      <div>تصميم وتطوير واجهات أعمال فاخرة</div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Quick-Action Bar -->
+  <div class="fixed bottom-4 inset-x-4 z-30 md:hidden flex items-center gap-2 p-2 rounded-2xl shadow-2xl" style="background:rgba(15,15,20,0.92);backdrop-filter:blur(16px);border:1px solid rgba(20,184,166,0.25);">
+    <a href="https://wa.me/966547105580" target="_blank" rel="noopener" class="flex-1 py-3 rounded-xl font-black text-xs text-center" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+      تواصل واتساب
+    </a>
+    <button onclick="toggleCart()" class="flex-1 py-3 rounded-xl font-bold text-xs text-center cursor-pointer" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);">
+      سلة الطلب (<span id="mobileCartCount">0</span>)
+    </button>
+  </div>
+
+  <!-- Slide-Over Cart / Booking Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-full max-w-md p-6 flex flex-col justify-between overflow-y-auto" style="background:#090f12;border-right:1px solid rgba(20,184,166,0.25);">
+      <div>
+        <div class="flex items-center justify-between pb-4" style="border-bottom:1px solid rgba(20,184,166,0.25);">
+          <h3 class="text-xl font-black">ملخص الطلب / الحجز</h3>
+          <button onclick="toggleCart()" class="w-9 h-9 rounded-xl font-bold cursor-pointer" style="background:#111c21;">✕</button>
+        </div>
+
+        <div id="cartItemsList" class="py-5 space-y-3"></div>
+
+        <div class="space-y-3 pt-4" style="border-top:1px solid rgba(20,184,166,0.25);">
+          <label class="block text-xs font-bold opacity-80">الاسم الكريم</label>
+          <input id="custName" type="text" placeholder="مثال: عبدالعزيز البلوي" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);color:#f0fdfa;" />
+
+          <label class="block text-xs font-bold opacity-80">الحي في تبوك / طريقة الاستلام</label>
+          <select id="custDistrict" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);color:#f0fdfa;">
+            <option value="استلام من الفرع (العليا)">استلام من الفرع (العليا)</option>
+            <option value="حي العليا">توصيل / خدمة منزلية — حي العليا</option>
+            <option value="حي المروج">توصيل / خدمة منزلية — حي المروج</option>
+            <option value="حي السليمانية">توصيل / خدمة منزلية — حي السليمانية</option>
+            <option value="حي المصيف">توصيل / خدمة منزلية — حي المصيف</option>
+            <option value="حي الورود">توصيل / خدمة منزلية — حي الورود</option>
+            <option value="حي الفيصلية">توصيل / خدمة منزلية — حي الفيصلية</option>
+            <option value="حي القادسية">توصيل / خدمة منزلية — حي القادسية</option>
+          </select>
+
+          <label class="block text-xs font-bold opacity-80">الموعد المفضل أو ملاحظات إضافية</label>
+          <input id="custNotes" type="text" placeholder="مثال: اليوم الساعة 8 مساءً" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#111c21;border:1px solid rgba(20,184,166,0.25);color:#f0fdfa;" />
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5" style="border-top:1px solid rgba(20,184,166,0.25);">
+        <div class="flex items-center justify-between text-lg font-black mb-4">
+          <span>الإجمالي التقديري</span>
+          <span style="color:#60a5fa;"><span id="cartTotal">0</span> ر.س</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full py-4 rounded-2xl font-black text-base cursor-pointer transition hover:opacity-95 shadow-lg" style="background:linear-gradient(135deg,#14b8a6,#60a5fa);color:#090f12;">
+          إرسال الطلب عبر واتساب الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [{'id': 1, 'cat': 'spine', 'name': 'جلسة تقييم وعلاج آلام الظهر والانزلاق الغضروفي', 'desc': 'تشمل الفحص الحركي، العلاج اليدوي، وأجهزة تخفيف الألم.', 'price': 220, 'tag': 'الأكثر طلباً', 'img': 'https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=700&q=80'}, {'id': 2, 'cat': 'sports', 'name': 'تأهيل إصابات الرباط الصليبي والعضلات', 'desc': 'برنامج تقوية وتوازن للعودة الآمنة للملاعب.', 'price': 240, 'tag': 'رياضيين', 'img': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80'}, {'id': 3, 'cat': 'home', 'name': 'جلسة علاج طبيعي منزلية لكبار السن', 'desc': 'يصل الأخصائي لمنزلك بكامل الأجهزة المحمولة في تبوك.', 'price': 320, 'tag': 'زيارة منزلية', 'img': 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=700&q=80'}, {'id': 4, 'cat': 'spine', 'name': 'جلسة الموجات التصادمية لعلاج مسمار القدم والكتف', 'desc': 'تقنية حديثة لتحفيز التئام الأوتار في جلسات معدودة.', 'price': 250, 'tag': 'تقنية حديثة', 'img': 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80'}, {'id': 5, 'cat': 'sports', 'name': 'جلسة إبر جافة وفك تشنجات الرقبة', 'desc': 'تحرير فوري لنقاط الألم العضلي المزمن.', 'price': 190, 'tag': 'تخفيف فوري', 'img': 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=700&q=80'}, {'id': 6, 'cat': 'home', 'name': 'تأهيل ما بعد جراحات المفاصل والكسور', 'desc': 'استعادة المدى الحركي الكامل بإشراف أخصائي مرخص.', 'price': 230, 'tag': 'تأهيل', 'img': 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=700&q=80'}];
+    const CALC_CFG = {'title': 'احسب تكلفة برنامجك العلاجي أو الزيارات المنزلية', 'optLabel': 'اختر نوع الجلسة', 'qtyLabel': 'عدد الجلسات', 'unitName': 'جلسة', 'minQty': 1, 'maxQty': 15, 'defaultQty': 6, 'options': [{'label': 'جلسة علاج طبيعي داخل المركز', 'unitPrice': 195}, {'label': 'جلسة موجات تصادمية وعلاج يدوي', 'unitPrice': 235}, {'label': 'جلسة علاج طبيعي منزلية في تبوك', 'unitPrice': 290}]};
+    const WHATSAPP_NUMBER = "966547105580";
+    const BRAND_NAME = "مركز نبض للعلاج الطبيعي والتأهيل";
+    let cart = [];
+
+    // Initialize Estimator
+    function initEstimator() {
+      document.getElementById('calcTitle').textContent = CALC_CFG.title;
+      document.getElementById('calcOptLabel').textContent = CALC_CFG.optLabel;
+      const qtyInput = document.getElementById('calcQty');
+      qtyInput.min = CALC_CFG.minQty || 1;
+      qtyInput.max = CALC_CFG.maxQty || 10;
+      qtyInput.value = CALC_CFG.defaultQty || 1;
+      const sel = document.getElementById('calcType');
+      sel.innerHTML = CALC_CFG.options.map((o, idx) => `<option value="${idx}">${o.label} (${o.unitPrice} ر.س / ${CALC_CFG.unitName})</option>`).join('');
+      recalcEstimate();
+    }
+
+    function recalcEstimate() {
+      const idx = parseInt(document.getElementById('calcType').value || '0', 10);
+      const qty = parseInt(document.getElementById('calcQty').value || '1', 10);
+      const opt = CALC_CFG.options[idx];
+      document.getElementById('calcQtyLabel').innerHTML = `${CALC_CFG.qtyLabel}: <span class="font-black" style="color:var(--accent);">${qty} ${CALC_CFG.unitName}</span>`;
+      const total = opt.unitPrice * qty;
+      document.getElementById('calcTotal').textContent = total;
+    }
+
+    function addEstimateToCart() {
+      const idx = parseInt(document.getElementById('calcType').value || '0', 10);
+      const qty = parseInt(document.getElementById('calcQty').value || '1', 10);
+      const opt = CALC_CFG.options[idx];
+      const total = opt.unitPrice * qty;
+      cart.push({
+        id: Date.now(),
+        name: `${opt.label} (${qty} ${CALC_CFG.unitName})`,
+        price: total,
+        qty: 1
+      });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function renderItems(filter = 'all') {
+      const grid = document.getElementById('itemsGrid');
+      const list = filter === 'all' ? ITEMS : ITEMS.filter(i => i.cat === filter);
+      grid.innerHTML = list.map(item => `
+        <div class="rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 reveal-card visible" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="relative h-52 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold" style="background:rgba(12,12,16,0.8);color:var(--accent);backdrop-filter:blur(8px);">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-extrabold text-lg mb-1.5">${item.name}</h3>
+              <p class="text-xs opacity-75 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+            <div class="font-black text-xl" style="color:var(--primary);">${item.price} <span class="text-xs font-normal opacity-75">ر.س</span></div>
+            <button onclick="addToCart(${item.id})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs cursor-pointer transition hover:opacity-90" style="background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--bg);">
+              + أضف للطلب
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-cat'));
+      if (btn) btn.classList.add('active-cat');
+      renderItems(cat);
+    }
+
+    function addToCart(id) {
+      const found = ITEMS.find(i => i.id === id);
+      if (!found) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...found, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function quickOrderPackage(title, price) {
+      cart.push({ id: Date.now(), name: title, price: price, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const mobCountEl = document.getElementById('mobileCartCount');
+      const listEl = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotal');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      countEl.textContent = totalQty;
+      if (mobCountEl) mobCountEl.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-10 text-sm opacity-60">السلة فارغة حالياً — اختر خدمة أو منتجاً للبدء</div>';
+        return;
+      }
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="font-bold text-sm">${item.name}</div>
+            <div class="text-xs opacity-75">${item.price} ر.س × ${item.qty}</div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-xs px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 cursor-pointer">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById('cartDrawer');
+      if (forceOpen === true) drawer.classList.remove('hidden');
+      else if (forceOpen === false) drawer.classList.add('hidden');
+      else drawer.classList.toggle('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert('يرجى إضافة خدمة أو منتج واحد على الأقل أولاً.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim() || 'عميل جديد';
+      const district = document.getElementById('custDistrict').value;
+      const notes = document.getElementById('custNotes').value.trim() || 'لا يوجد';
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const lines = cart.map(i => `• ${i.name} (العدد: ${i.qty}) = ${i.price * i.qty} ر.س`).join('%0A');
+      const msg = `مرحباً ${BRAND_NAME}، أرغب بتأكيد الطلب التالي:%0A%0A${lines}%0A%0A*الإجمالي:* ${total} ر.س%0A*الاسم:* ${name}%0A*الموقع/الخدمة:* ${district}%0A*ملاحظات:* ${notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-card').forEach(el => observer.observe(el));
+
+    // Ambient 60fps Particle Motion
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    for (let i = 0; i < 40; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.3 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.4 - 0.15,
+        alpha: Math.random() * 0.5 + 0.15
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = h + 10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `#60a5fa`;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    initEstimator();
+    renderItems('all');
+    updateCartUI();
+  </script>
+</body>
+</html>
